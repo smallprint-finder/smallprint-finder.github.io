@@ -1,5 +1,5 @@
-/* 조항단서역검색기 (ClauseIndex) — assets/styles.css
-   Light default / deep-charcoal dark. Tokens are the locked v1.1 values. */
+/* 작은글씨 조항 찾기 (Smallprint Finder) — assets/styles.css
+   Light default / deep-charcoal dark. Tokens are the locked v1.1 values; v1.2 재킷·아이콘 개편. */
 
 :root {
   --ci-bg: #F6F7F9;
@@ -140,20 +140,25 @@ mark { background: var(--ci-mark); color: inherit; padding: 0 1px; border-radius
   align-items: center;
   gap: 8px;
   flex: none;
+  min-height: 44px;
   color: var(--ci-ink);
 }
 .brand-mark {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px;
+  width: 28px; height: 28px;
   border: 1px solid var(--ci-border-strong);
-  border-radius: 5px;
-  font-family: var(--font-serif);
-  font-size: 15px; font-weight: 600; line-height: 1;
+  border-radius: 6px;
   color: var(--ci-accent);
   background: var(--ci-surface-2);
 }
-.brand-word { display: none; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
-@media (min-width: 640px) { .brand-word { display: inline; } }
+.brand-svg { display: block; }
+.brand-word { white-space: nowrap; font-weight: 700; letter-spacing: -0.02em; }
+.brand-word--full { display: none; font-size: 15px; }
+.brand-word--short { display: inline; font-size: 12px; letter-spacing: -0.03em; }
+@media (min-width: 640px) {
+  .brand-word--full { display: inline; }
+  .brand-word--short { display: none; }
+}
 
 .site-nav { margin-left: auto; min-width: 0; }
 .site-nav ul { display: flex; align-items: center; gap: 8px; }
@@ -183,6 +188,27 @@ mark { background: var(--ci-mark); color: inherit; padding: 0 1px; border-radius
 @media (min-width: 960px) {
   .site-nav ul { gap: 22px; }
   .site-nav a { font-size: 14px; letter-spacing: -0.015em; }
+}
+
+/* 390px 이하 모바일: 짧은 워드마크 "조항 찾기" + 4메뉴 + 44px 아이콘을 1줄(56px) 안에 */
+@media (max-width: 639px) {
+  .header-inner { gap: 4px; }
+  .brand { gap: 4px; }
+  .header-tools { gap: 0; }
+  .site-nav ul { gap: 6px; }
+  .site-nav a { font-size: 11.5px; letter-spacing: -0.035em; }
+}
+@media (max-width: 405px) {
+  .brand-word--short { font-size: 11px; }
+  .site-nav ul { gap: 4px; }
+  .site-nav a { font-size: 11px; letter-spacing: -0.04em; }
+}
+@media (max-width: 380px) {
+  .site-header .container { padding-inline: 12px; }
+  .header-inner { gap: 3px; }
+  .brand-word--short { font-size: 10.5px; }
+  .site-nav ul { gap: 2px; }
+  .site-nav a { font-size: 10px; letter-spacing: -0.03em; }
 }
 
 .header-tools { display: flex; align-items: center; gap: 2px; flex: none; }

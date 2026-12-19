@@ -1,4 +1,4 @@
-/* 조항단서역검색기 (ClauseIndex) — assets/app.js
+/* 작은글씨 조항 찾기 (Smallprint Finder) — assets/app.js
    순수 JavaScript, 의존성 없음. 정적 HTML 위에서 검색·패싯·복사·테마만 담당한다. */
 (function () {
   'use strict';
