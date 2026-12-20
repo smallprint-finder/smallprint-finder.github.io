@@ -1,0 +1,910 @@
+{
+ "_meta": {
+  "schema_version": "2.0",
+  "updated_at": "2026-12-19",
+  "description": "생활어 별칭 → 시나리오·조항 가중치. 점수 규칙: exact_title 5.0 > keywords 3.0 > alias_expanded 2.2 > trigger_tags 1.5 > law_or_term 1.2 > case_no 1.0. 정규화(NFKC·소문자·공백 압축) + 편집거리 1 오타 흡수.",
+  "weights_note": "scenario_boost·clause_boost는 실검색 로그 이전의 초기 추정치다."
+ },
+ "휴대폰 약정 해지": {
+  "aliases": [
+   "휴대폰 약정해지",
+   "폰 약정 해지",
+   "휴대폰 위약금",
+   "통신사 약정 해지",
+   "번호이동 위약금",
+   "휴대폰 해지 위약금"
+  ],
+  "scenario_boost": {
+   "telecom-contract-cancel": 2.0
+  },
+  "clause_boost": {
+   "finance-telecom-subsidy-180days-001": 1.2,
+   "finance-telecom-selective-discount-return-001": 1.2,
+   "finance-telecom-usim-change-keep-contract-001": 1.2,
+   "finance-telecom-waiver-quality-14days-001": 1.2
+  }
+ },
+ "선택약정 위약금": {
+  "aliases": [
+   "선택약정 할인반환금",
+   "선택약정 해지",
+   "요금할인 위약금",
+   "24개월 선택약정",
+   "12+12 선택약정"
+  ],
+  "scenario_boost": {
+   "telecom-contract-cancel": 1.5
+  },
+  "clause_boost": {
+   "finance-telecom-selective-discount-return-001": 1.5
+  }
+ },
+ "공시지원금 반환금": {
+  "aliases": [
+   "공시지원금 위약금",
+   "공통지원금 반환금",
+   "개통 180일 전액 반환",
+   "단통법 폐지 공통지원금"
+  ],
+  "scenario_boost": {
+   "telecom-contract-cancel": 1.5
+  },
+  "clause_boost": {
+   "finance-telecom-subsidy-180days-001": 1.5
+  }
+ },
+ "유심 기기변경": {
+  "aliases": [
+   "유심만 옮기기",
+   "자급제 단말 약정 유지",
+   "18개월 승계기변",
+   "약정 승계",
+   "위약금 0원 착시"
+  ],
+  "scenario_boost": {
+   "telecom-contract-cancel": 1.5
+  },
+  "clause_boost": {
+   "finance-telecom-usim-change-keep-contract-001": 1.5
+  }
+ },
+ "통화품질 불량 해지": {
+  "aliases": [
+   "통화품질 14일 해지",
+   "통화품질 불량 위약금 면제",
+   "해지 위약금 면제 사유",
+   "위약금 미고지"
+  ],
+  "scenario_boost": {
+   "telecom-contract-cancel": 1.3
+  },
+  "clause_boost": {
+   "finance-telecom-waiver-quality-14days-001": 1.5
+  }
+ },
+ "전세 계약 해지": {
+  "aliases": [
+   "전세 계약 해지",
+   "전세 만기",
+   "전세 계약 끝나는데",
+   "월세 계약 해지",
+   "전월세 만기"
+  ],
+  "scenario_boost": {
+   "jeonse-implicit-renewal": 2.0
+  },
+  "clause_boost": {
+   "estate-implicit-renewal-notice-001": 1.2,
+   "estate-tacit-renewal-3month-001": 1.2
+  }
+ },
+ "묵시적 갱신": {
+  "aliases": [
+   "자동 2년 연장",
+   "묵시적 갱신 중도해지",
+   "묵시적 갱신 3개월",
+   "계약갱신요구권"
+  ],
+  "scenario_boost": {
+   "jeonse-implicit-renewal": 2.0
+  },
+  "clause_boost": {
+   "estate-implicit-renewal-notice-001": 1.5,
+   "estate-tacit-renewal-3month-001": 1.5
+  }
+ },
+ "만기 2개월 전 통지": {
+  "aliases": [
+   "만기 2개월 전",
+   "갱신거절 통지",
+   "묵시적 갱신 통지 기간",
+   "2기 차임 연체"
+  ],
+  "scenario_boost": {
+   "jeonse-implicit-renewal": 1.5
+  },
+  "clause_boost": {
+   "estate-implicit-renewal-notice-001": 1.5
+  }
+ },
+ "전월세 5% 인상 상한": {
+  "aliases": [
+   "전세 5% 인상",
+   "월세 5% 인상",
+   "전월세 증액 상한",
+   "5% 초과 증액"
+  ],
+  "scenario_boost": {
+   "jeonse-implicit-renewal": 1.3
+  },
+  "clause_boost": {
+   "estate-rent-5percent-cap-001": 1.5
+  }
+ },
+ "수선비 임대인 부담": {
+  "aliases": [
+   "수선비",
+   "상하수도 수선",
+   "보일러 수리비",
+   "표준계약서 제4조",
+   "전세 수리비 누가"
+  ],
+  "scenario_boost": {
+   "jeonse-implicit-renewal": 1.2
+  },
+  "clause_boost": {
+   "estate-standard-contract-repair-duty-001": 1.5
+  }
+ },
+ "장기렌트 중도해지": {
+  "aliases": [
+   "장기렌트 중도해지",
+   "장기렌트 위약금",
+   "장기렌트 해지",
+   "렌트 중도해지",
+   "잔여 대여료 10%"
+  ],
+  "scenario_boost": {
+   "auto-longrent-lease-cancel": 2.0
+  },
+  "clause_boost": {
+   "auto-longrent-10percent-exception-001": 1.5
+  }
+ },
+ "자동차 리스": {
+  "aliases": [
+   "자동차 리스",
+   "리스 중도해지",
+   "리스 해지 위약금",
+   "리스 감가",
+   "리스 반납 감가",
+   "규정손해배상금",
+   "중도해지손해배상금"
+  ],
+  "scenario_boost": {
+   "auto-longrent-lease-cancel": 1.8
+  },
+  "clause_boost": {
+   "auto-lease-return-depreciation-001": 1.5,
+   "auto-lease-midterm-damages-001": 1.5
+  }
+ },
+ "6개월 이상 장기계약": {
+  "aliases": [
+   "장기계약 단서",
+   "계약서 요율 우선"
+  ],
+  "scenario_boost": {
+   "auto-longrent-lease-cancel": 1.2
+  },
+  "clause_boost": {
+   "auto-longrent-10percent-exception-001": 1.5
+  }
+ },
+ "암보험 90일": {
+  "aliases": [
+   "암보장개시일",
+   "암보험 면책기간",
+   "암보험 90일 면책",
+   "암 진단 계약 무효"
+  ],
+  "scenario_boost": {
+   "cancer-insurance-waiting": 2.0
+  },
+  "clause_boost": {
+   "ins-cancer-90day-waiting-001": 1.5
+  }
+ },
+ "암보험 감액기간": {
+  "aliases": [
+   "암보험 감액기간",
+   "암보험 50% 감액",
+   "암보험 1년 감액",
+   "암보험 2년 감액",
+   "계약해당일 전날"
+  ],
+  "scenario_boost": {
+   "cancer-insurance-waiting": 1.5
+  },
+  "clause_boost": {
+   "ins-cancer-reduction-50percent-001": 1.5
+  }
+ },
+ "유사암 4종": {
+  "aliases": [
+   "유사암",
+   "갑상선암 보험금",
+   "제자리암",
+   "경계성종양",
+   "소액암"
+  ],
+  "scenario_boost": {
+   "cancer-insurance-waiting": 1.3
+  },
+  "clause_boost": {
+   "ins-cancer-minor-4types-001": 1.5
+  }
+ },
+ "암입원비 직접치료": {
+  "aliases": [
+   "암입원비",
+   "암수술비",
+   "요양병원 입원 암보험",
+   "직접적인 치료"
+  ],
+  "scenario_boost": {
+   "cancer-insurance-waiting": 1.3
+  },
+  "clause_boost": {
+   "ins-cancer-direct-treatment-001": 1.5
+  }
+ },
+ "운전자보험 변호사선임비용": {
+  "aliases": [
+   "변호사선임비용",
+   "운전자보험 변호사비",
+   "심급별 500만원",
+   "선임비용 50% 공제",
+   "성공보수"
+  ],
+  "scenario_boost": {
+   "driver-insurance-claim": 2.0
+  },
+  "clause_boost": {
+   "ins-driver-lawyer-fee-50percent-001": 1.5
+  }
+ },
+ "교통사고처리지원금 42일": {
+  "aliases": [
+   "교통사고처리지원금",
+   "형사합의금",
+   "6주 미만 부상",
+   "중대법규위반 42일",
+   "스쿨존 500만원"
+  ],
+  "scenario_boost": {
+   "driver-insurance-claim": 1.5
+  },
+  "clause_boost": {
+   "ins-driver-medical-42days-001": 1.5
+  }
+ },
+ "운전자보험 음주 면책": {
+  "aliases": [
+   "운전자보험 음주",
+   "음주운전 운전자보험",
+   "무면허 도주 면책",
+   "운전자보험 벌금"
+  ],
+  "scenario_boost": {
+   "driver-insurance-claim": 1.5
+  },
+  "clause_boost": {
+   "ins-driver-dui-exclusion-001": 1.5
+  }
+ },
+ "치아보험 90일": {
+  "aliases": [
+   "치아보험 면책기간",
+   "치아보험 임플란트",
+   "치아보험 2년 감액",
+   "임플란트 보험금 50%"
+  ],
+  "scenario_boost": {
+   "dental-insurance-waiting": 2.0
+  },
+  "clause_boost": {
+   "ins-dental-waiting-reduction-period-001": 1.5,
+   "ins-dental-extraction-date-basis-001": 1.3
+  }
+ },
+ "임플란트 발치일 기준": {
+  "aliases": [
+   "발치일 기준",
+   "임플란트 식립일",
+   "영구치 발거 진단확정",
+   "보철치료보장개시일"
+  ],
+  "scenario_boost": {
+   "dental-insurance-waiting": 1.5
+  },
+  "clause_boost": {
+   "ins-dental-extraction-date-basis-001": 1.5
+  }
+ },
+ "치아보험 면책 사유": {
+  "aliases": [
+   "치아보험 면책",
+   "사랑니 임플란트",
+   "기존 보철물 교체",
+   "교정 목적 발치",
+   "가입 전 발치"
+  ],
+  "scenario_boost": {
+   "dental-insurance-waiting": 1.2
+  },
+  "clause_boost": {
+   "ins-dental-exclusion-5types-001": 1.5
+  }
+ },
+ "치아보험 연간 3개 한도": {
+  "aliases": [
+   "치아보험 한도",
+   "연간 3개 한도",
+   "임플란트 4개",
+   "치아보험 연간"
+  ],
+  "scenario_boost": {
+   "dental-insurance-waiting": 1.2
+  },
+  "clause_boost": {
+   "ins-dental-annual-limit-3-001": 1.5
+  }
+ },
+ "해외여행자보험 휴대품": {
+  "aliases": [
+   "여행자보험 휴대품",
+   "여행자보험 분실",
+   "휴대품 20만원 한도",
+   "여행자보험 도난",
+   "여행자보험 파손"
+  ],
+  "scenario_boost": {
+   "travel-insurance-delay": 1.8
+  },
+  "clause_boost": {
+   "ins-travel-baggage-20man-001": 1.5
+  }
+ },
+ "항공기 지연 4시간": {
+  "aliases": [
+   "항공기 지연 보험",
+   "항공기 결항",
+   "비행기 연착 보험",
+   "여행자보험 지연",
+   "4시간 지연"
+  ],
+  "scenario_boost": {
+   "travel-insurance-delay": 2.0
+  },
+  "clause_boost": {
+   "ins-travel-flight-delay-4hours-001": 1.5
+  }
+ },
+ "여행자보험 중복 가입": {
+  "aliases": [
+   "여행자보험 중복",
+   "카드사 무료 여행자보험",
+   "비례보상",
+   "여행자보험 두 개"
+  ],
+  "scenario_boost": {
+   "travel-insurance-delay": 1.3
+  },
+  "clause_boost": {
+   "ins-travel-duplicate-proportional-001": 1.5
+  }
+ },
+ "격락손해": {
+  "aliases": [
+   "자동차시세 하락손해",
+   "시세하락손해",
+   "수리비 20% 초과",
+   "출고 5년 이하"
+  ],
+  "scenario_boost": {
+   "auto-insurance-damage-threshold": 2.0
+  },
+  "clause_boost": {
+   "auto-market-value-drop-20percent-001": 1.5
+  }
+ },
+ "자차 자기부담금": {
+  "aliases": [
+   "자차 자기부담금",
+   "자기부담금 20%",
+   "자차 자기부담금 최저 20만원",
+   "자차 최고 50만원"
+  ],
+  "scenario_boost": {
+   "auto-insurance-damage-threshold": 1.5
+  },
+  "clause_boost": {
+   "auto-owncar-deductible-20percent-001": 1.5
+  }
+ },
+ "물적사고 할증기준금액": {
+  "aliases": [
+   "물적사고 할증기준금액",
+   "물적사고 할증 200만원",
+   "200만원 초과 할증",
+   "자차 자비처리",
+   "보험료 할증"
+  ],
+  "scenario_boost": {
+   "auto-insurance-damage-threshold": 1.5
+  },
+  "clause_boost": {
+   "auto-property-claim-threshold-200-001": 1.5
+  }
+ },
+ "자차 음주 면책": {
+  "aliases": [
+   "자차 음주",
+   "음주운전 자기차량손해",
+   "무면허 자차",
+   "사고부담금"
+  ],
+  "scenario_boost": {
+   "auto-insurance-damage-threshold": 1.2
+  },
+  "clause_boost": {
+   "auto-dui-owncar-exclusion-001": 1.5
+  }
+ },
+ "한국형 레몬법": {
+  "aliases": [
+   "레몬법",
+   "신차 교환",
+   "신차 환불",
+   "자동차 교환 환불",
+   "레몬법 1년 2만km"
+  ],
+  "scenario_boost": {
+   "lemon-law-exchange-refund": 2.0
+  },
+  "clause_boost": {
+   "auto-lemon-law-1year-20000km-001": 1.5
+  }
+ },
+ "하자 재발 통보": {
+  "aliases": [
+   "중대한 하자 2회",
+   "일반 하자 3회",
+   "같은 증상 수리",
+   "누적 수리 30일"
+  ],
+  "scenario_boost": {
+   "lemon-law-exchange-refund": 1.5
+  },
+  "clause_boost": {
+   "auto-lemon-law-repair-count-notice-001": 1.5
+  }
+ },
+ "레몬법 환불 감가": {
+  "aliases": [
+   "레몬법 감가",
+   "사용이익 공제",
+   "15만km 감가",
+   "환불 감가"
+  ],
+  "scenario_boost": {
+   "lemon-law-exchange-refund": 1.3
+  },
+  "clause_boost": {
+   "auto-lemon-law-refund-depreciation-001": 1.5
+  }
+ },
+ "가족한정 운전자": {
+  "aliases": [
+   "가족한정",
+   "가족한정 특약",
+   "가족한정 운전자 범위",
+   "가족운전자 한정",
+   "형제 운전 면책",
+   "사실혼 사위"
+  ],
+  "scenario_boost": {
+   "family-limited-driver": 2.0
+  },
+  "clause_boost": {
+   "auto-family-limited-scope-6-001": 1.5,
+   "auto-family-limited-in-law-exclusion-001": 1.5,
+   "auto-family-limited-exclusion-effect-001": 1.3,
+   "auto-family-limited-next-day-midnight-001": 1.3
+  }
+ },
+ "운전자 추가 익일 0시": {
+  "aliases": [
+   "운전자 추가",
+   "익일 0시",
+   "운전자 범위 변경",
+   "단기운전자확대",
+   "명절임시운전담보"
+  ],
+  "scenario_boost": {
+   "family-limited-driver": 1.3
+  },
+  "clause_boost": {
+   "auto-family-limited-next-day-midnight-001": 1.5
+  }
+ },
+ "전입신고 대항력": {
+  "aliases": [
+   "전입신고 대항력",
+   "대항력 발생 시점",
+   "전입신고 다음 날 0시",
+   "입주 전입신고",
+   "근저당 선순위"
+  ],
+  "scenario_boost": {
+   "jeonse-priority-proof": 2.0
+  },
+  "clause_boost": {
+   "estate-delivery-next-day-midnight-001": 1.5
+  }
+ },
+ "소액임차인 최우선변제금": {
+  "aliases": [
+   "최우선변제금",
+   "소액임차인",
+   "서울 1억 6,500만원",
+   "최대 5,500만원",
+   "근저당 설정일 기준"
+  ],
+  "scenario_boost": {
+   "jeonse-priority-proof": 1.5
+  },
+  "clause_boost": {
+   "estate-small-tenant-priority-date-001": 1.5
+  }
+ },
+ "임차권등기명령": {
+  "aliases": [
+   "임차권등기명령",
+   "보증금 못 받고 이사",
+   "전출 대항력 소멸",
+   "임차권등기"
+  ],
+  "scenario_boost": {
+   "jeonse-priority-proof": 1.5
+  },
+  "clause_boost": {
+   "estate-lease-registration-before-move-001": 1.5
+  }
+ },
+ "실거주 갱신거절": {
+  "aliases": [
+   "실거주 갱신 거절",
+   "집주인 실거주",
+   "실거주 이유 갱신거절",
+   "갱신거절 손해배상"
+  ],
+  "scenario_boost": {
+   "live-in-refusal-damages": 2.0
+  },
+  "clause_boost": {
+   "estate-live-in-refusal-grounds-001": 1.5,
+   "estate-live-in-refusal-damages-001": 1.5
+  }
+ },
+ "환산월차임": {
+  "aliases": [
+   "환산월차임 5.25%",
+   "보증금 월세 환산",
+   "환산월세"
+  ],
+  "scenario_boost": {
+   "live-in-refusal-damages": 1.3
+  },
+  "clause_boost": {
+   "estate-converted-monthly-rent-525-001": 1.5
+  }
+ },
+ "차액 2년분": {
+  "aliases": [
+   "환산월차임 3개월분",
+   "재임대 손해배상",
+   "실거주 재임대"
+  ],
+  "scenario_boost": {
+   "live-in-refusal-damages": 1.3
+  },
+  "clause_boost": {
+   "estate-live-in-refusal-damages-001": 1.5
+  }
+ },
+ "자동차 할부 중도상환": {
+  "aliases": [
+   "자동차 할부 중도상환",
+   "할부 중도상환수수료",
+   "자동차 할부",
+   "중도상환수수료 3년",
+   "근저당 해지",
+   "근저당 말소"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {},
+  "note": "46편(자동차 할부 중도상환·근저당 말소, work/smallprint_46_draft.md) 발행·적재 시 시나리오·조항 연결 예정. 현재는 미적재로 확인 필요."
+ },
+ "상가 권리금": {
+  "aliases": [
+   "상가 권리금",
+   "권리금 회수방해",
+   "상가 3기 연체",
+   "권리금 회수기회",
+   "상가 갱신거절"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "estate-renewal-arrears3-001": 1.5,
+   "estate-keymoney-duty-exception-001": 1.5,
+   "estate-keymoney-cap-001": 1.5
+  }
+ },
+ "보험계약대출 연체": {
+  "aliases": [
+   "보험계약대출",
+   "보험계약대출 연체",
+   "약관대출 이자",
+   "해약환급금 상계",
+   "보험료 납입면제"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "ins-loan-unpaid-interest-capitalized-001": 1.5,
+   "ins-loan-offset-termination-001": 1.5,
+   "ins-premium-waiver-next-due-001": 1.3
+  }
+ },
+ "전세보증보험 HUG": {
+  "aliases": [
+   "HUG 전세보증보험",
+   "전세보증보험",
+   "전세보증금 반환보증",
+   "보증보험 한도 90%"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "estate-hug-guarantee-limit-001": 1.5,
+   "estate-hug-exemption-absence-001": 1.5,
+   "estate-hug-rejection-release-clause-001": 1.3
+  }
+ },
+ "실손보험 비급여": {
+  "aliases": [
+   "실손보험",
+   "실손 비급여",
+   "4세대 실손",
+   "도수치료 실손",
+   "실손 입원 한도"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "ins-gen4-inpatient-cap-001": 1.5,
+   "ins-gen4-noncovered-no-cap-001": 1.5,
+   "ins-manual-therapy-generation-limit-001": 1.3
+  }
+ },
+ "신차 계약금 환불": {
+  "aliases": [
+   "신차 계약금",
+   "계약금 환불",
+   "출고 지연",
+   "신차 계약 취소"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "auto-newcar-deposit-special-order-001": 1.5,
+   "auto-newcar-delay-1month-cancel-001": 1.5,
+   "auto-newcar-refusal-settlement-001": 1.3
+  }
+ },
+ "헬스장 환불": {
+  "aliases": [
+   "헬스장 환불",
+   "헬스장 중도해지",
+   "필라테스 환불",
+   "방문판매 철회"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "finance-gym-continuing-contract-cancel-001": 1.5,
+   "finance-fitness-refund-10percent-001": 1.5,
+   "finance-pilates-actual-payment-refund-001": 1.3
+  }
+ },
+ "정수기 렌탈 위약금": {
+  "aliases": [
+   "정수기 렌탈",
+   "정수기 중도해지",
+   "렌탈 위약금 10%",
+   "등록비 철거비"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "finance-waterpurifier-continuing-cancel-001": 1.5,
+   "finance-waterpurifier-penalty-10percent-001": 1.5,
+   "finance-waterpurifier-separate-fees-001": 1.3
+  }
+ },
+ "항공권 환불": {
+  "aliases": [
+   "항공권 환불",
+   "항공권 24시간",
+   "대한항공 아시아나",
+   "항공권 취소 수수료"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "finance-airfare-withdrawal-001": 1.5,
+   "finance-koreanair-merger-waiver-001": 1.5
+  }
+ },
+ "온라인 쇼핑 청약철회": {
+  "aliases": [
+   "온라인 환불",
+   "청약철회 7일",
+   "택배 상자 개봉",
+   "전자상거래 환불"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "finance-online-withdrawal-7days-001": 1.5,
+   "finance-online-box-opening-001": 1.5,
+   "finance-online-return-penalty-ban-001": 1.3
+  }
+ },
+ "할부거래 철회": {
+  "aliases": [
+   "신용카드 할부",
+   "할부 철회",
+   "DCC",
+   "해외원화결제"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "finance-installment-withdrawal-7days-001": 1.5,
+   "finance-installment-defense-001": 1.5,
+   "finance-dcc-overseas-krw-001": 1.5
+  }
+ },
+ "인터넷 할인반환금": {
+  "aliases": [
+   "인터넷 해지 위약금",
+   "인터넷 할인반환금",
+   "사은품 반환",
+   "인터넷 이사 면제"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "finance-internet-auto-renewal-no-fee-001": 1.5,
+   "finance-internet-discount-clawback-formula-001": 1.5,
+   "finance-internet-gift-clawback-12months-001": 1.5
+  }
+ },
+ "고지의무 위반": {
+  "aliases": [
+   "고지의무",
+   "계약 전 알릴 의무",
+   "고지의무 위반 해지",
+   "상법 제651조"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "ins-disclosure-duty-3-1-5years-001": 1.5,
+   "ins-disclosure-termination-limits-001": 1.5
+  }
+ },
+ "전세 보증금 지연이자": {
+  "aliases": [
+   "보증금 지연이자",
+   "전세 보증금 반환 지연",
+   "임대차등기",
+   "전세 원상복구"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "estate-deposit-delay-interest-001": 1.5,
+   "estate-lease-registration-amendment-001": 1.3
+  }
+ },
+ "렌터카 사고": {
+  "aliases": [
+   "렌터카 사고",
+   "렌터카 자기부담금",
+   "렌터카 완전면책",
+   "휴차손해"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "auto-rentcar-complete-insurance-scope-001": 1.5,
+   "auto-rentcar-deductible-rental-loss-001": 1.5
+  }
+ },
+ "무보험차상해": {
+  "aliases": [
+   "무보험차상해",
+   "뺑소니 보험",
+   "무보험 자동차",
+   "자기신체사고 자동차상해"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "auto-uninsured-motorist-4types-001": 1.5,
+   "auto-selfbody-no-deduction-001": 1.3
+  }
+ },
+ "대리운전 사고": {
+  "aliases": [
+   "대리운전 보험",
+   "대리운전 사고",
+   "대리기사 사고"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "auto-driver-insurance-mandate-absent-001": 1.5,
+   "auto-driver-employer-liability-001": 1.3
+  }
+ },
+ "미세누유 중고차": {
+  "aliases": [
+   "중고차 미세누유",
+   "중고차 보증",
+   "중고차 환불 30일"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "auto-usedcar-warranty-30days-001": 1.5,
+   "auto-usedcar-oil-leak-record-001": 1.5
+  }
+ },
+ "일배책": {
+  "aliases": [
+   "일상생활배상책임",
+   "일배책",
+   "누수 배상",
+   "문어발 배상"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "ins-daily-liability-water-damage-001": 1.5,
+   "ins-daily-liability-deductible-50man-001": 1.5
+  }
+ },
+ "수술특약": {
+  "aliases": [
+   "수술비 특약",
+   "1~5종 수술",
+   "수술 분류표",
+   "천자흡인"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "ins-surgery-classification-table-001": 1.5,
+   "ins-surgery-definition-exclusion-001": 1.5
+  }
+ },
+ "간병인사용입원": {
+  "aliases": [
+   "간병인보험",
+   "간병인사용입원특약",
+   "간병인 일당"
+  ],
+  "scenario_boost": {},
+  "clause_boost": {
+   "ins-caregiver-eligible-person-001": 1.5,
+   "ins-caregiver-integrated-ward-exclusion-001": 1.5
+  }
+ }
+}
