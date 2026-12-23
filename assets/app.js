@@ -3,7 +3,7 @@
 'use strict';
 document.documentElement.classList.remove('no-js');
 document.documentElement.classList.add('js');
-var SHORT = { ins: '보험', auto: '자동차', estate: '부동산', finance: '금융' };
+var SHORT = { ins: '보험', auto: '자동차', estate: '부동산', finance: '금융', med: '의약품' };
 var PAGE_SIZE = 20;
 var BASE_URL = 'https://smallprint-finder.github.io/';
 var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,7 +26,8 @@ needs_review: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
 not_applicable: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>'
 };
 var DISCLAIMER = '이 사이트는 공개된 약관·계약서와 해설 글을 바탕으로 조건별 갈림길과 근거를 정리한 비자문 정보다. 개별 사안의 권리·의무를 확정하지 않으며 법률 자문·대리를 제공하지 않는다. 계약서·약관 원문과 공인 기관 안내를 함께 확인해야 한다.';
-var CAT_ORDER = ['ins', 'auto', 'estate', 'finance'];
+var CAT_ORDER = ['ins', 'auto', 'estate', 'finance', 'med'];
+var indexCache = null;
 function esc(v) {
 return String(v == null ? '' : v)
 .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -113,6 +114,7 @@ it._hay = compact([it.id, it.law, it.article, (it.tags || []).join(' '), it.quot
 it._hayNoje = it._hay.replace(/제/g, '');
 it._post = postNum(it.post_url);
 });
+indexCache = data;
 return data;
 });
 }

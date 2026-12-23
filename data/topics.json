@@ -1,70 +1,311 @@
 {
-  "schema": "clauseindex-topics-v1",
-  "updated_at": "2026-12-19",
-  "categories": [
+ "schema": "clauseindex-topics-v1",
+ "updated_at": "2026-12-24",
+ "categories": [
+  {
+   "slug": "ins",
+   "name": "보험 약관",
+   "short": "보험",
+   "topics": [
     {
-      "slug": "ins",
-      "name": "보험 약관",
-      "short": "보험",
-      "topics": [
-        { "slug": "silson", "label": "실손", "query": "실손", "top": true },
-        { "slug": "haejihaegi", "label": "해지", "query": "해지", "top": true },
-        { "slug": "myeonchaek", "label": "면책", "query": "면책", "top": true },
-        { "slug": "ibwon", "label": "입원", "query": "입원", "top": true },
-        { "slug": "daechul", "label": "대출", "query": "대출", "top": true },
-        { "slug": "goji-uimu", "label": "고지의무", "query": "고지의무 청약 전 질문표", "top": false },
-        { "slug": "huyujanghae", "label": "후유장해", "query": "후유장해 장애등급 분류표", "top": false },
-        { "slug": "tongwontyoryo", "label": "통원치료", "query": "통원치료 한도 공제", "top": false },
-        { "slug": "boheomgeumcheonggugwon", "label": "보험금청구권", "query": "보험금청구권 소멸시효", "top": false }
-      ]
+     "slug": "silson",
+     "label": "실손",
+     "query": "실손",
+     "top": true
     },
     {
-      "slug": "auto",
-      "name": "자동차·신차 계약",
-      "short": "자동차",
-      "topics": [
-        { "slug": "sago", "label": "사고", "query": "사고", "top": true },
-        { "slug": "gajok", "label": "가족", "query": "가족", "top": true },
-        { "slug": "sincha", "label": "신차", "query": "신차", "top": true },
-        { "slug": "daeyeo", "label": "대여", "query": "대여", "top": true },
-        { "slug": "muboheom", "label": "무보험", "query": "무보험", "top": true },
-        { "slug": "daemulbaesang", "label": "대물배상", "query": "대물배상 수리비 견적", "top": false },
-        { "slug": "jagisinche-sago", "label": "자기신체사고", "query": "자기신체사고 자손 상해", "top": false },
-        { "slug": "eumju-muheoheo", "label": "음주·무면허", "query": "음주운전 무면허 사고부담금", "top": false },
-        { "slug": "gwaeiriyul", "label": "과실비율", "query": "과실비율 사고유형 기준", "top": false }
-      ]
+     "slug": "haejihaegi",
+     "label": "해지",
+     "query": "해지",
+     "top": true
     },
     {
-      "slug": "estate",
-      "name": "부동산·전월세",
-      "short": "부동산",
-      "topics": [
-        { "slug": "imdaechajae", "label": "임대차", "query": "임대차", "top": true },
-        { "slug": "bojeunggeum", "label": "보증금", "query": "보증금", "top": true },
-        { "slug": "gaengsin-geojeol", "label": "갱신거절", "query": "갱신거절", "top": true },
-        { "slug": "charim", "label": "차임", "query": "차임", "top": true },
-        { "slug": "hwakjeong-ilja", "label": "확정일자", "query": "확정일자", "top": true },
-        { "slug": "jeonsegwon", "label": "전세권", "query": "전세권 설정 등기 대항력", "top": false },
-        { "slug": "imchagwon-deunggi-myeongryeong", "label": "임차권등기명령", "query": "임차권등기명령 보증금 미반환", "top": false },
-        { "slug": "muksijeok-gaengsin", "label": "묵시적갱신", "query": "묵시적갱신 계약기간 해지", "top": false },
-        { "slug": "gwallibi", "label": "관리비", "query": "관리비 정산 항목 분쟁", "top": false }
-      ]
+     "slug": "myeonchaek",
+     "label": "면책",
+     "query": "면책",
+     "top": true
     },
     {
-      "slug": "finance",
-      "name": "생활·금융 약관",
-      "short": "금융",
-      "topics": [
-        { "slug": "wiyakgeum", "label": "위약금", "query": "위약금", "top": true },
-        { "slug": "hwanbul", "label": "환불", "query": "환불", "top": true },
-        { "slug": "susuryo", "label": "수수료", "query": "수수료", "top": true },
-        { "slug": "jungdo-sanghwan", "label": "중도", "query": "중도", "top": true },
-        { "slug": "myeonje", "label": "면제", "query": "면제", "top": true },
-        { "slug": "yeonche-ija", "label": "연체이자", "query": "연체이자 가산금리 기산일", "top": false },
-        { "slug": "cheongyak-cheolhoe", "label": "청약철회", "query": "청약철회권 14일 철회", "top": false },
-        { "slug": "geumri-inha-yogu", "label": "금리인하요구", "query": "금리인하요구권 신용상태 개선", "top": false },
-        { "slug": "chusim-chaegwon-yangdo", "label": "추심·채권양도", "query": "채권추심 채권양도 통지", "top": false }
-      ]
+     "slug": "ibwon",
+     "label": "입원",
+     "query": "입원",
+     "top": true
+    },
+    {
+     "slug": "daechul",
+     "label": "대출",
+     "query": "대출",
+     "top": true
+    },
+    {
+     "slug": "goji-uimu",
+     "label": "고지의무",
+     "query": "고지의무 청약 전 질문표",
+     "top": false
+    },
+    {
+     "slug": "huyujanghae",
+     "label": "후유장해",
+     "query": "후유장해 장애등급 분류표",
+     "top": false
+    },
+    {
+     "slug": "tongwontyoryo",
+     "label": "통원치료",
+     "query": "통원치료 한도 공제",
+     "top": false
+    },
+    {
+     "slug": "boheomgeumcheonggugwon",
+     "label": "보험금청구권",
+     "query": "보험금청구권 소멸시효",
+     "top": false
     }
-  ]
+   ]
+  },
+  {
+   "slug": "auto",
+   "name": "자동차·신차 계약",
+   "short": "자동차",
+   "topics": [
+    {
+     "slug": "sago",
+     "label": "사고",
+     "query": "사고",
+     "top": true
+    },
+    {
+     "slug": "gajok",
+     "label": "가족",
+     "query": "가족",
+     "top": true
+    },
+    {
+     "slug": "sincha",
+     "label": "신차",
+     "query": "신차",
+     "top": true
+    },
+    {
+     "slug": "daeyeo",
+     "label": "대여",
+     "query": "대여",
+     "top": true
+    },
+    {
+     "slug": "muboheom",
+     "label": "무보험",
+     "query": "무보험",
+     "top": true
+    },
+    {
+     "slug": "daemulbaesang",
+     "label": "대물배상",
+     "query": "대물배상 수리비 견적",
+     "top": false
+    },
+    {
+     "slug": "jagisinche-sago",
+     "label": "자기신체사고",
+     "query": "자기신체사고 자손 상해",
+     "top": false
+    },
+    {
+     "slug": "eumju-muheoheo",
+     "label": "음주·무면허",
+     "query": "음주운전 무면허 사고부담금",
+     "top": false
+    },
+    {
+     "slug": "gwaeiriyul",
+     "label": "과실비율",
+     "query": "과실비율 사고유형 기준",
+     "top": false
+    }
+   ]
+  },
+  {
+   "slug": "estate",
+   "name": "부동산·전월세",
+   "short": "부동산",
+   "topics": [
+    {
+     "slug": "imdaechajae",
+     "label": "임대차",
+     "query": "임대차",
+     "top": true
+    },
+    {
+     "slug": "bojeunggeum",
+     "label": "보증금",
+     "query": "보증금",
+     "top": true
+    },
+    {
+     "slug": "gaengsin-geojeol",
+     "label": "갱신거절",
+     "query": "갱신거절",
+     "top": true
+    },
+    {
+     "slug": "charim",
+     "label": "차임",
+     "query": "차임",
+     "top": true
+    },
+    {
+     "slug": "hwakjeong-ilja",
+     "label": "확정일자",
+     "query": "확정일자",
+     "top": true
+    },
+    {
+     "slug": "jeonsegwon",
+     "label": "전세권",
+     "query": "전세권 설정 등기 대항력",
+     "top": false
+    },
+    {
+     "slug": "imchagwon-deunggi-myeongryeong",
+     "label": "임차권등기명령",
+     "query": "임차권등기명령 보증금 미반환",
+     "top": false
+    },
+    {
+     "slug": "muksijeok-gaengsin",
+     "label": "묵시적갱신",
+     "query": "묵시적갱신 계약기간 해지",
+     "top": false
+    },
+    {
+     "slug": "gwallibi",
+     "label": "관리비",
+     "query": "관리비 정산 항목 분쟁",
+     "top": false
+    }
+   ]
+  },
+  {
+   "slug": "finance",
+   "name": "생활·금융 약관",
+   "short": "금융",
+   "topics": [
+    {
+     "slug": "wiyakgeum",
+     "label": "위약금",
+     "query": "위약금",
+     "top": true
+    },
+    {
+     "slug": "hwanbul",
+     "label": "환불",
+     "query": "환불",
+     "top": true
+    },
+    {
+     "slug": "susuryo",
+     "label": "수수료",
+     "query": "수수료",
+     "top": true
+    },
+    {
+     "slug": "jungdo-sanghwan",
+     "label": "중도",
+     "query": "중도",
+     "top": true
+    },
+    {
+     "slug": "myeonje",
+     "label": "면제",
+     "query": "면제",
+     "top": true
+    },
+    {
+     "slug": "yeonche-ija",
+     "label": "연체이자",
+     "query": "연체이자 가산금리 기산일",
+     "top": false
+    },
+    {
+     "slug": "cheongyak-cheolhoe",
+     "label": "청약철회",
+     "query": "청약철회권 14일 철회",
+     "top": false
+    },
+    {
+     "slug": "geumri-inha-yogu",
+     "label": "금리인하요구",
+     "query": "금리인하요구권 신용상태 개선",
+     "top": false
+    },
+    {
+     "slug": "chusim-chaegwon-yangdo",
+     "label": "추심·채권양도",
+     "query": "채권추심 채권양도 통지",
+     "top": false
+    }
+   ]
+  },
+  {
+   "slug": "med",
+   "name": "의약품·첨부문서",
+   "short": "의약품",
+   "topics": [
+    {
+     "slug": "acetaminophen",
+     "label": "아세트아미노펜",
+     "query": "아세트아미노펜",
+     "top": true
+    },
+    {
+     "slug": "ibuprofen",
+     "label": "이부프로펜",
+     "query": "이부프로펜",
+     "top": true
+    },
+    {
+     "slug": "gamgiyak",
+     "label": "감기약",
+     "query": "감기약",
+     "top": true
+    },
+    {
+     "slug": "dur",
+     "label": "DUR",
+     "query": "DUR",
+     "top": true
+    },
+    {
+     "slug": "tamiflu",
+     "label": "타미플루",
+     "query": "타미플루",
+     "top": true
+    },
+    {
+     "slug": "tylenol",
+     "label": "타이레놀",
+     "query": "타이레놀",
+     "top": false
+    },
+    {
+     "slug": "child-fever",
+     "label": "어린이 해열제",
+     "query": "해열제",
+     "top": false
+    },
+    {
+     "slug": "pregnancy",
+     "label": "임부금기",
+     "query": "임부금기",
+     "top": false
+    },
+    {
+     "slug": "byeongyong-geumji",
+     "label": "병용금지",
+     "query": "병용 금지",
+     "top": false
+    }
+   ]
+  }
+ ]
 }
